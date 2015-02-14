@@ -142,6 +142,7 @@ There is three differents way to configure a key in PortAL.
 [[View the special key binding|PortAL-KeyBinding]]
 
 ### Modifiers
+By default, if you do not specialy a modifier, PortAL will use the `Win` key. So you have to use the `None` modifier if you do not want a modifier.
 The modifier value ask for letters in order to determine which modifier will be used for your hotkey.
 * C - Ctrl
 * A - Alt
@@ -154,11 +155,18 @@ Please note that PortAL need to uppercase to work properly.
 
 `mod="AS"` or `mod="Alt Shift"` set the `Alt and Shift` modifier. You should press the Alt key and Shift key with the another key configure with key value.
 
+`mod="N"` is the standard to not use a modifier with the key.
+
 ### Override
 The override option allow to bypass the system and create an hotkey on a system hotkey.
 For example, `Win + E` is a generic system hotkey which start a file explorer.
 
 Using `over="true"`, you would override the system an catch the original hotkey with PortAL. 
+
+### Several hotkeys per node
+
+PortAL handle up to 10 hotkeys per node. You can use the combo `key`/`mod`/`over` but you can also use `key1`/`mod1`/`over1`, then `key2`/`mod2`/`over2`, then `key3`/`mod3`/`over3`, etc.
+Please note that if you do not configure `key2`, you won't be able to use `key3`
 
 ## Variables replacement
 
