@@ -1,6 +1,6 @@
-# GUIPro wiki
-
 ## PortAL
+
+_The Portable Application Launcher_
 
 * [[Configuration documentation page|portal-configuration]]
 
