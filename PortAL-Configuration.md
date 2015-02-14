@@ -182,7 +182,10 @@ Please note that if you do not configure `key2`, you won't be able to use `key3`
 * `%appdata%` - The Application Data directory.
 * `%portal%` - The PortAL directory.
 * `%config%` - The current open configuration file.
-* `%clipboard%` - The current clipboard content (if text) (*feature in progress*)
+* `%clipboard%` - (*feature in progress*) The current clipboard content.
+  It supports text and file. When there are several files in the clipboard, it only paste the first one.
+* `%clipboards%` - (*feature in progress*) The current clipboard content.
+  It supports text and files. When there are several files in the clipboard, it paste them all with a space as separator.
 
 PortAL also handle OS common variables and will perform some dynamic replacements.
 
