@@ -24,30 +24,167 @@ This root element have two possible parameters.
 ```XML
 <portal defaultshell="false" showshortcut="true">
 ```
-* **defaultshell** indicates if you want to launch by default the applications using the windows shell or if you let PortAL execute the application.
+* **defaultshell** (_false_/_true_) indicates if you want to launch by default the applications using the windows shell or if you let PortAL execute the application.
   The windows shell has the possibility to open documents. If the "application" is a HTML file, it will open your default browser to open the page.
-* **showshortcut** indicates if you want to display (by default) the application shortcut in the PortAL menu.
+* **showshortcut** (_false_/_true_) indicates if you want to display (by default) the application shortcut in the PortAL menu.
 
 The elements you will place directly in the `portal` root will be displayed in the system tray (systray).
 * If you place a `group`, PortAL will display a menu when you will click on the systray icon.
 * If you place an `app`, PortAL will launch directly the application when you will click on the systray icon.
 
+### Generic node
+
+Every node (`group`, `app` or the special nodes) have the basic same parameters.
+They can also have some specific parameters, specially for the `app` node.
+```XML
+<app name="Name" key="" mod="" over="false" ico="" default="false" showsc="false" break="false"/>
+```
+
+* **name** (_text_) the display name of the node. If you place an `&` (`&amp;` to respect the XML convention) the next letter will become the accelerator key while browsing the menu.
+* **key**/**mod** the hotkey (combination of the key and his modifier).
+  Please check the HotKey part of his documentation for more details.
+* **over** (_true_/_false_) is the option to activate the hotkey override.
+* **ico** (_file path_) specify an icon for the group, which will be display in the systray or in the menu depending the context.
+* **default** (_true_/_false_) the node will be display as the default item in the menu (in bold)
+* **showsc** (_true_/_false_) override the default configuration for "show shortcut".
+* **break** (_true_/_false_) display a menu break after the item (it will create a new column in the menu).
+
+Note that you can assign several hotkeys for a node (`group`, `app`, etc).
+
 ### Group
+
+A `group` contain other `group`/`app`/_special_ nodes, PortAL display the group as a menu or a sub-menu.
+Here the minimal requirement for a group node:
+```XML
+<group name="Group name">
+  <!-- group content -->
+</group>
+```
+
+If the group is directly under the `portal` root, it will be display in the systray.
+If the group is in another group, it will be display as a sub-menu of his parent group.
+
+By activating the hotkey (or several), PortAL will open the group and display it as a popup menu directly where your mouse is.
+```XML
+<group name="Group name" key="" mod="" over="" ico="">
+  <!-- group content -->
+</group>
+```
+
+The `group` node have a special parameter which allow PortAL to automatically open a systray menu when the mouse is moving over the systray icon.
+```XML
+<group name="Group name" autoopen="true">
+```
+_This option is not recommended but it has been requested !_
 
 ### Application
 
-### Separator
+The application is one of the most important node in the PortAL configuration. It allow you to launch an application, to open a file or even more !
 
-### Special tags
+Here a generic `app` node:
+```XML
+<app name="Name" exe="filepath" param="" path="" />
+```
+* **exe** (_text_) is the application you want to execute.
+* **param** (_text_ / _optional_) are the parameter that you will pass to the application.
+* **path** (_text_ / _optional_) is the execution path that you can override if you want to launch the application to start in a specific path (like a shell or a window explorer).
+
+By default, PortAL will load the icon of the **exe** to display it in the menu or the systray (depending the context).
+But you can override it ; like some other elements.
+```XML
+<app name="Name" exe="filepath" ico="filepath" shell="true" elevate="false" autorun="false" />
+```
+* **shell** (_true_/_false_) override the default configuration for "shell execute".
+* **autorun** (_true_/_false_) will indicate that the application will be automatically launch when PortAL is executed (_like autoopen, this feature was a special request_).
+* **autorun** (_true_/_false_) if you are not using the "shell" option, PortAL can launch the application with administrator elevation (depending your OS configuration, you might have a elevation approval alert box).
+
+More than launch an application, the `app` node can also browse a folder and list his content.
+```XML
+<app name="My documents" exe="%mydocs%" browse="true" param="*.*" path="true" />
+```
+* **browse** (_true_/_false_) activate the special browse feature.
+* **exe (browse)** (_folder path_) indicates the folder that will be browse.
+* **param (browse)** (_file extension filter_) filters the files which will be display in the menus.
+* **path (browse)** (_true_/_empty value_) display or not the sub directories.
+
+### Special nodes
+
+#### Separator
+
+```XML
+<sep name=""/>
+```
+
+#### About
+```XML
+<about name=""/>
+```
+
+#### Reload (deprecated)
+```XML
+<reload name=""/>
+```
+
+#### Quit
+```XML
+<quit name=""/>
+```
 
 ## Hotkeys
 
 ### Keys
+There is three differents way to configure a key in PortAL.
+
+* A letter or a number like `A` or `1`
+* A special name like `F1`, `NUM_0` or `SPACE`.
+* The keycode number like `222` (which is the key just below "escape")
 
 ### Modifiers
+The modifier value ask for letters in order to determine which modifier will be used for your hotkey.
+* C - Ctrl
+* A - Alt
+* S - Shift
+* W - Win
+* Other letter - None
+Please note that PortAL need to uppercase to work properly.
+
+`mod="C"` or `mod="Ctrl"` set the `Ctrl` modifier. You should press the Ctrl key with the another key configure with key value.
+
+`mod="AS"` or `mod="Alt Shift"` set the `Alt and Shift` modifier. You should press the Alt key and Shift key with the another key configure with key value.
 
 ### Override
+The override option allow to bypass the system and create an hotkey on a system hotkey.
+For example, `Win + E` is a generic system hotkey which start a file explorer.
+
+Using `over="true"`, you would override the system an catch the original hotkey with PortAL. 
 
 ## Variables replacement
 
+* %win% - The windows directory (generally C:\windows\ or C:\WINNT\ for Windows 2000 systems).
+* %programfiles% - The Program Files directories (generally C:\program files\ and c:\program files x86\). Look into both directories on x64 platforms.
+* %programfiles86% - The x86 program file folder while running under x64 platform.
+* %system% - The System directory (generally C:\windows\system\).
+* %system86% - The x64 System directory while running under x64 platform.
+* %mydocs% - My documents directory.
+* %mymusic% - My Music directory.
+* %myvideo% - My Videos directory.
+* %desktop% - The Desktop directory.
+* %appdata% - The Application Data directory.
+* %portal% - The PortAL directory.
+* %config% - The current open configuration file.
+* %clipboard% - The current clipboard content (if text) (*feature in progress*)
+
+PortAL also handle OS common variables and will perform some dynamic replacements.
+
 ## Icons
+
+When you specify an icon for a node, you can select a specific icon in the file.
+```XML
+<app exe="%win%\explorer.exe" ico="%win%\explorer.exe"/>
+```
+Will use the default explorer icon ; at this moment the *ico* is optional because PortAL will by default take the icon from the *exe*.
+
+```XML
+<app exe="%win%\explorer.exe" ico="%win%\explorer.exe,6"/>
+```
+will use the 6° icon in the explorer binary file (in this case it is the full recycle bin icon).
