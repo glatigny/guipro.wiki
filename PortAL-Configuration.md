@@ -162,19 +162,19 @@ Using `over="true"`, you would override the system an catch the original hotkey 
 
 ## Variables replacement
 
-* %win% - The windows directory (generally C:\windows\ or C:\WINNT\ for Windows 2000 systems).
-* %programfiles% - The Program Files directories (generally C:\program files\ and c:\program files x86\). Look into both directories on x64 platforms.
-* %programfiles86% - The x86 program file folder while running under x64 platform.
-* %system% - The System directory (generally C:\windows\system\).
-* %system86% - The x64 System directory while running under x64 platform.
-* %mydocs% - My documents directory.
-* %mymusic% - My Music directory.
-* %myvideo% - My Videos directory.
-* %desktop% - The Desktop directory.
-* %appdata% - The Application Data directory.
-* %portal% - The PortAL directory.
-* %config% - The current open configuration file.
-* %clipboard% - The current clipboard content (if text) (*feature in progress*)
+* `%win%` - The windows directory (generally C:\windows\ or C:\WINNT\ for Windows 2000 systems).
+* `%programfiles%` - The Program Files directories (generally C:\program files\ and c:\program files x86\). Look into both directories on x64 platforms.
+* `%programfiles86%` - The x86 program file folder while running under x64 platform.
+* `%system%` - The System directory (generally C:\windows\system\).
+* `%system86%` - The x64 System directory while running under x64 platform.
+* `%mydocs%` - My documents directory.
+* `%mymusic%` - My Music directory.
+* `%myvideo%` - My Videos directory.
+* `%desktop%` - The Desktop directory.
+* `%appdata%` - The Application Data directory.
+* `%portal%` - The PortAL directory.
+* `%config%` - The current open configuration file.
+* `%clipboard%` - The current clipboard content (if text) (*feature in progress*)
 
 PortAL also handle OS common variables and will perform some dynamic replacements.
 
