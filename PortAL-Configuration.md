@@ -139,6 +139,8 @@ There is three differents way to configure a key in PortAL.
 * A special name like `F1`, `NUM_0` or `SPACE`.
 * The keycode number like `222` (which is the key just below "escape")
 
+[[View the special key binding|PortAL-KeyBinding]]
+
 ### Modifiers
 The modifier value ask for letters in order to determine which modifier will be used for your hotkey.
 * C - Ctrl
