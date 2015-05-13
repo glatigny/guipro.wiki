@@ -5,10 +5,11 @@
 _The Portable Application Launcher_
 
 * [[Configuration documentation page|portal-configuration]]
+* [[Compilation instructions|portal-compilation]]
 
 ## HulK
 
-* _In progress_
+* [[Configuration documentation page|hulk-configuration]]
 
 ## VulCan
 
