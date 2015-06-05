@@ -96,7 +96,7 @@ But you can override it ; like some other elements.
 ```
 * **shell** (_true_/_false_) override the default configuration for "shell execute".
 * **autorun** (_true_/_false_) will indicate that the application will be automatically launch when PortAL is executed (_like autoopen, this feature was a special request_).
-* **autorun** (_true_/_false_) if you are not using the "shell" option, PortAL can launch the application with administrator elevation (depending your OS configuration, you might have a elevation approval alert box).
+* **elevate** (_true_/_false_) if you are not using the "shell" option, PortAL can launch the application with administrator elevation (depending your OS configuration, you might have a elevation approval alert box).
 
 More than launch an application, the `app` node can also browse a folder and list his content.
 ```XML
