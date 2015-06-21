@@ -27,6 +27,9 @@ This root element have two possible parameters.
 * **defaultshell** (_false_/_true_) indicates if you want to launch by default the applications using the windows shell or if you let PortAL execute the application.
   The windows shell has the possibility to open documents. If the "application" is a HTML file, it will open your default browser to open the page.
 * **showshortcut** (_false_/_true_) indicates if you want to display (by default) the application shortcut in the PortAL menu.
+* **skin** (_name_) indicate the preset skin that you want to use ; you can otherwise create your own skin (describe below in the documentation).
+  There is for the moment three skins: **default**, **flat** and **dark**.
+  If you do not specify a value, it will use the _fourth_ skin based on your operation system configuration.
 
 The elements you will place directly in the `portal` root will be displayed in the system tray (systray).
 * If you place a `group`, PortAL will display a menu when you will click on the systray icon.
@@ -92,11 +95,16 @@ Here a generic `app` node:
 By default, PortAL will load the icon of the **exe** to display it in the menu or the systray (depending the context).
 But you can override it ; like some other elements.
 ```XML
-<app name="Name" exe="filepath" ico="filepath" shell="true" elevate="false" autorun="false" />
+<app name="Name" exe="filepath" ico="filepath" shell="true" elevate="false" events="start,exit" />
 ```
 * **shell** (_true_/_false_) override the default configuration for "shell execute".
-* **autorun** (_true_/_false_) will indicate that the application will be automatically launch when PortAL is executed (_like autoopen, this feature was a special request_).
+* **autorun** [deprecated] (_true_/_false_) will indicate that the application will be automatically launch when PortAL is executed (_like autoopen, this feature was a special request_). Please use _events start_ instead.
 * **elevate** (_true_/_false_) if you are not using the "shell" option, PortAL can launch the application with administrator elevation (depending your OS configuration, you might have a elevation approval alert box).
+* **events** (_text_) specify the different events when the application will be executed. You can use several events separated by a comma.
+ * start - launch when portal start.
+ * exit - launch when just portal quit.
+ * lock - _not yet available_
+ * unlock - _not yet available_
 
 More than launch an application, the `app` node can also browse a folder and list his content.
 ```XML
@@ -128,6 +136,52 @@ More than launch an application, the `app` node can also browse a folder and lis
 #### Quit
 ```XML
 <quit name=""/>
+```
+
+### Variables
+The `variables` node is a special node under the `portal` root node.
+It allows you to create new variables which could be use afterwards in your configuration file.
+
+Here an example:
+```XML
+<portal>
+  <variables>
+    <var name="test" value="my test value"/>
+    <var name="docs" value="%mydocs%/documents/"/>
+  <variables>
+  <group>
+     <!-- your config where you can use %test% or %docs% -->
+  </group>
+</portal>
+```
+
+### Skin
+There is two way to set a skin in Portal ; with the ```skin``` attribute for the ```portal``` node (see above in the documentation) or using the ```skin``` node. That node allow you to create your own skin.
+
+The ```skin``` node have three possible attributes:
+* **base** (_color pair_) defines the text color and the background color for all items.
+* **selected** (_color pair_) define the text color and the background color for an item when selected.
+* **edge** (_true_ / _sel_ / _unsel_ / empty value) define if there is an edge display between the icon and the text.
+
+A **color pair** is formed by two colors separated by a comma or a space.
+A color should be describe in hexadecimal format, you can add a ```#``` before in order to read it easily.
+
+Please note that PortAL can understand color with 3 or 6 characters ; otherwise the black color will be returned.
+
+The ```skin``` node can have three child node ; which are all optional.
+* **border** (_border node_) composed of a border ```size```, border ```round``` and border ```color```. A non-referenced element will have a 0 value.
+* **background** (_gradiant node_) composed of a ```color``` pair and a ```direction``` (_h_/_v_ ; optional).
+* **icon** (_gradiant node_) composed of a ```color``` pair and a ```direction``` (_h_/_v_ ; optional).
+
+Example (an ugly one):
+```XML
+<portal>
+  <skin base="" selected="#000:#FCF4ED" edge="true">
+    <border size="1" round="5" color="#ffffff"/>
+    <background color="#000000:#ffffff" direction="v"/>
+    <icon color="#ffffff:#000000"/>
+  </skin>
+</portal>
 ```
 
 ## Hotkeys
@@ -182,9 +236,9 @@ Please note that if you do not configure `key2`, you won't be able to use `key3`
 * `%appdata%` - The Application Data directory.
 * `%portal%` - The PortAL directory.
 * `%config%` - The current open configuration file.
-* `%clipboard%` - (*feature in progress*) The current clipboard content.
+* `%clipboard%` - The current clipboard content.
   It supports text and file. When there are several files in the clipboard, it only paste the first one.
-* `%clipboards%` - (*feature in progress*) The current clipboard content.
+* `%clipboards%` - The current clipboard content.
   It supports text and files. When there are several files in the clipboard, it paste them all with a space as separator.
 
 PortAL also handle OS common variables and will perform some dynamic replacements.
