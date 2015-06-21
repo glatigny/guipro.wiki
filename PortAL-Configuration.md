@@ -98,7 +98,7 @@ But you can override it ; like some other elements.
 <app name="Name" exe="filepath" ico="filepath" shell="true" elevate="false" events="start,exit" />
 ```
 * **shell** (_true_/_false_) override the default configuration for "shell execute".
-* **autorun** [deprecated] (_true_/_false_) will indicate that the application will be automatically launch when PortAL is executed (_like autoopen, this feature was a special request_). Please use _events start_ instead.
+* **autorun** _deprecated_ (_true_/_false_) will indicate that the application will be automatically launch when PortAL is executed (_like autoopen, this feature was a special request_). Please use _events start_ instead.
 * **elevate** (_true_/_false_) if you are not using the "shell" option, PortAL can launch the application with administrator elevation (depending your OS configuration, you might have a elevation approval alert box).
 * **events** (_text_) specify the different events when the application will be executed. You can use several events separated by a comma.
  * start - launch when portal start.
