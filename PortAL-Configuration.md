@@ -22,7 +22,7 @@ The file must contain a `portal` root element (and only one).
 
 This root element have two possible parameters.
 ```XML
-<portal defaultshell="false" showshortcut="true">
+<portal defaultshell="false" showshortcut="true" skin="default">
 ```
 * **defaultshell** (_false_/_true_) indicates if you want to launch by default the applications using the windows shell or if you let PortAL execute the application.
   The windows shell has the possibility to open documents. If the "application" is a HTML file, it will open your default browser to open the page.
