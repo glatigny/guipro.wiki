@@ -148,7 +148,7 @@ Here an example:
   <variables>
     <var name="test" value="my test value"/>
     <var name="docs" value="%mydocs%/documents/"/>
-  <variables>
+  </variables>
   <group>
      <!-- your config where you can use %test% or %docs% -->
   </group>
