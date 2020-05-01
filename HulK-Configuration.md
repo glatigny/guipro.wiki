@@ -131,11 +131,11 @@ It's still an experimental feature which allow you to switch the application (li
 This feature has been originally made to work with ALT plus the mouse wheel.
 
 ##### ALWAYS ON TOP POINTED
-Maximize with border-less style the application which is pointed by the mouse cursor
-Note that if your mouse pointed the windows desktop, HulK will try to maximize the application with the focus.
+Toggle the "on top" attribute for the pointed window.
+Note that if your mouse pointed the windows desktop, HulK will try to update the application with the focus.
 
 ##### ALWAYS ON TOP CURRENT
-Maximize with border-less style the application which has the focus
+Toggle the "on top" attribute for the application which has the focus.
 
 ##### QUIT
 Quit HulK
